@@ -107,6 +107,19 @@ export const FIPS_204_EDITION = {
 
 export const SOURCES: Source[] = [
   {
+    id: 'galactic-2026',
+    short: 'Quantum module-lattice research, Nov 2026',
+    title: 'Galactic quasi-polynomial quantum algorithms for integral and module lattices',
+    publisher: 'Anthropic — anthropics/formal-math',
+    url: 'https://github.com/anthropics/formal-math/blob/487d55985d80f85f6b749248c513ec43eae38336/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf',
+    kind: 'research',
+    // The paper's title page says "November 2026" and nothing finer.
+    published: '2026-11',
+    datePrecision: 'month',
+    status: 'Research paper; asymptotic result, stated not to be practical for the ML-KEM and ML-DSA parameter sets; not a standards change',
+    identifier: 'anthropics/formal-math commit 487d55985d80f85f6b749248c513ec43eae38336, lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf',
+  },
+  {
     id: 'msis-2026',
     short: 'MSIS research, 16 Oct 2026',
     title: 'Refined Approx-SVP Rank Reduction Conditions and Adaptive Lattice Reduction for MSIS Security Estimation',
@@ -245,6 +258,13 @@ export interface Claim {
 }
 
 export const CLAIMS: Record<string, Claim> = {
+  galacticModule: {
+    id: 'galacticModule',
+    statement:
+      'A November 2026 paper gives quantum algorithms for search Module-LWE and Module-SIS over power-of-two cyclotomic rings that are quasi-polynomial as the ring degree grows; its authors call them galactic and state they are not practical for the ML-KEM and ML-DSA parameter sets.',
+    sourceId: 'galactic-2026',
+    locator: 'Abstract; Overview, Limitations',
+  },
   refinedMsis: {
     id: 'refinedMsis',
     statement: 'The 16 October 2026 revision reports Dilithium attack-cost estimates 3.65–6.09 bits below its conservative Core-SVP baseline; these are model-dependent estimates, not production-key recovery.',

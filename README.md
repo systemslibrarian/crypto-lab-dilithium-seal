@@ -78,6 +78,10 @@ header three words early, at "future errata update."*
 
 [Zhang, Zhou and Qu, ePrint 2026/607](https://eprint.iacr.org/2026/607), a revision of TCHES 2026 research, correct and refine MSIS security estimates for Dilithium. Their estimates are 3.65–6.09 bits below their conservative Core-SVP baseline: model-dependent extrapolation supported by lattice experiments, not demonstrated production-key recovery. A dated source note appears beside the historical Core-SVP explanation in **How It Works**. It does not revise FIPS 204 categories or the implemented parameters, and the reported difference must not be subtracted from unrelated historical estimates. This demo does not execute the research attack. This focused research update is separate from the standards review date above.
 
+### Research update — November 2026
+
+[*Galactic quasi-polynomial quantum algorithms for integral and module lattices*](https://github.com/anthropics/formal-math/blob/487d55985d80f85f6b749248c513ec43eae38336/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf) (Anthropic, November 2026) gives quantum algorithms for search Module-LWE and Module-SIS over power-of-two cyclotomic rings, Z[x]/(xⁿ + 1), that are quasi-polynomial as the ring degree n grows. ML-DSA fixes n = 256 and scales the module rank instead, and the paper's abstract states that the algorithms "are not practical for the parameter sets of ML-KEM and ML-DSA". At these parameters they are far slower than the attacks already known. The result does not revise FIPS 204 categories or the implemented parameters, and this demo does not execute it. It does retire one sentence this demo used to print: that no known quantum algorithm beats classical attacks on Module-LWE / Module-SIS by more than Grover's quadratic factor. That is still true at ML-DSA's sizes. It is no longer true asymptotically. **How It Works** carries a dated note beside the complexity comparison.
+
 ### CRYSTALS-Dilithium is not a synonym for ML-DSA
 
 The difference is visible in bytes this demo produces:

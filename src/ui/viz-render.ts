@@ -9,6 +9,7 @@
 
 import { runSign, rerollSecret, FS_PARAMS, type SignAttempt } from './fiat-shamir-viz';
 import { fidelityBadge } from './fidelity';
+import { cite } from './provenance';
 import { bySet } from '../data/parameters';
 
 // ── Coefficient bar plot ────────────────────────────────────────────────────
@@ -288,7 +289,7 @@ export function renderModuleLWE(host: HTMLElement): void {
         </div>
         <div class="mlwe-contrast-col safe">
           <div class="mlwe-contrast-h">Shor <strong>fails</strong></div>
-          <p class="text-sm">Module-LWE / Module-SIS have no periodic structure to exploit. No known quantum algorithm beats classical by more than Grover's quadratic factor.</p>
+          <p class="text-sm">Module-LWE / Module-SIS have no periodic structure for Shor to find. At ML-DSA's sizes, no known quantum attack does more than modestly speed up the best classical ones. The asymptotically fast quantum algorithms published in November 2026 apply only as the ring degree grows far past n = 256 ${cite('galacticModule')}.</p>
         </div>
       </div>
     </div>`;

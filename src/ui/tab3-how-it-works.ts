@@ -35,7 +35,7 @@ const STEPS: StepInfo[] = [
         Given random matrix <strong>A</strong>, find a short vector <strong>x</strong> such that <strong>Ax = 0 (mod q)</strong>.
         "Short" means small coefficients — finding one is computationally intractable.
       </div>
-      <p class="mt-1">No known quantum algorithm solves either efficiently. Shor's algorithm, which breaks RSA and ECDSA, does not apply to lattice problems. This is what makes ML-DSA post-quantum secure. (See step 5 for an interactive "why".)</p>
+      <p class="mt-1">At ML-DSA's parameter sets, no known quantum algorithm solves either problem efficiently. Shor's algorithm, which breaks RSA and ECDSA, does not apply to lattice problems. This is why ML-DSA is considered post-quantum secure. Quantum algorithms that are asymptotically fast on these problems were published in November 2026, but only as the ring degree grows far beyond ML-DSA's n = 256 ${cite('galacticModule')}. (See step 5 for an interactive "why" and what that result does and does not change.)</p>
     `,
   },
   {
@@ -130,6 +130,8 @@ const STEPS: StepInfo[] = [
 
       <div id="mount-module-lwe" class="viz-mount"></div>
 
+        <p class="mt-1 annot" id="galactic-research-note"><span class="annot-label">Research update — November 2026:</span> A paper from Anthropic gives quantum algorithms for search Module-LWE and Module-SIS over the same kind of ring ML-DSA uses, Z[x]/(xⁿ + 1), that are quasi-polynomial as n grows ${cite('galacticModule')}. ML-DSA fixes n = 256 and gains security by raising the module rank instead, and the authors state the algorithms are galactic: "not practical for the parameter sets of ML-KEM and ML-DSA". At these parameters they are far slower than the attacks already known. It does not change FIPS 204 security categories, and this demo does not execute it. What it does change is the statement, common until now, that no quantum algorithm does better than a modest, Grover-style speedup on these problems: asymptotically, one does.</p>
+
         <p class="mt-1 annot" id="msis-research-note"><span class="annot-label">Research update — 16 October 2026:</span> Zhang, Zhou and Qu report Dilithium attack-cost estimates 3.65–6.09 bits below their conservative Core-SVP baseline ${cite('refinedMsis')}. This revision of TCHES 2026 research is model-dependent extrapolation supported by lattice experiments, not demonstrated production-key recovery. It does not change FIPS 204 security categories. Do not subtract that difference from the unrelated historical estimates below. This demo does not execute the research attack.</p>
 
       <details class="math-details">
@@ -141,9 +143,9 @@ const STEPS: StepInfo[] = [
         </div>
         <div class="math-block">
           <div class="label-tag">ML-DSA (quantum resistant)</div>
-          Module-LWE: no known quantum algorithm faster than classical<br>
-          Module-SIS: no known quantum algorithm faster than classical<br>
-          Best known quantum speedup: Grover's → quadratic reduction only
+          Module-LWE / Module-SIS at ML-DSA's parameters (n = 256): no known practical quantum attack<br>
+          Best known quantum speedup at these sizes: Grover-style, on lattice sieving — modest, not Shor-like<br>
+          Asymptotically, as the ring degree n grows: quasi-polynomial quantum algorithms (November 2026) — galactic, not practical for ML-DSA ${cite('galacticModule')}
         </div>
         <p class="mt-1"><strong>ML-DSA-65 is claimed to be in NIST security strength category 3</strong> ${cite('categories')}. It is tempting to restate that as a bit count, and FIPS 204 explicitly declines to: "security strength is not described by a single number, such as '128 bits of security'" ${cite('notOneNumber')}. A category is a claim that breaking the scheme costs at least as much as breaking a named block cipher or hash, under any realistic model of computation.</p>
         <p class="mt-1 annot"><span class="annot-label">Where the "165-bit" figure some pages quote comes from:</span> the round-3 <em>CRYSTALS-Dilithium</em> submission, whose Table 1 lists Quantum Core-SVP estimates of 112, 165 and 229 bits for NIST levels 2, 3 and 5 ${cite('round3CoreSvp')}. That is a competition-era estimate for the submission, not a property FIPS 204 states about ML-DSA, and this page does not present it as one.</p>
