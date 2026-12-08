@@ -82,6 +82,10 @@ header three words early, at "future errata update."*
 
 [*Galactic quasi-polynomial quantum algorithms for integral and module lattices*](https://github.com/anthropics/formal-math/blob/487d55985d80f85f6b749248c513ec43eae38336/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf) (Anthropic, November 2026) gives quantum algorithms for search Module-LWE and Module-SIS over power-of-two cyclotomic rings, Z[x]/(xⁿ + 1), that are quasi-polynomial as the ring degree n grows. ML-DSA fixes n = 256 and scales the module rank instead, and the paper's abstract states that the algorithms "are not practical for the parameter sets of ML-KEM and ML-DSA". At these parameters they are far slower than the attacks already known. The result does not revise FIPS 204 categories or the implemented parameters, and this demo does not execute it. It does retire one sentence this demo used to print: that no known quantum algorithm beats classical attacks on Module-LWE / Module-SIS by more than Grover's quadratic factor. That is still true at ML-DSA's sizes. It is no longer true asymptotically. **How It Works** carries a dated note beside the complexity comparison.
 
+### Research update — 8 December 2026
+
+*Theoretical preprint · bounds conditional on the stated query budget.* [Garg, ePrint 2026/3113](https://eprint.iacr.org/2026/3113) (received 29 November 2026) audits whether lattice-signature implementations sample exactly the distribution their security proofs assume. For ML-DSA as standardized in FIPS 204, the answer is yes: the masking vector is drawn uniformly from a box and the abort test is an integer comparison, and the paper reports that "All three errors for standardized ML-DSA are zero." The approximation gaps it measures concern Falcon's Gaussian sampler and hyperball or discrete-Gaussian Dilithium variants such as Dilithium-G, not the ML-DSA this demo implements. The paper reports no attack or forgery, and this demo does not execute its analysis. **How It Works** carries a dated note in the signing step.
+
 ### CRYSTALS-Dilithium is not a synonym for ML-DSA
 
 The difference is visible in bytes this demo produces:

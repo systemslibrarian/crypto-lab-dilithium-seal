@@ -132,6 +132,18 @@ export const SOURCES: Source[] = [
     identifier: 'ePrint 2026/607, revision 16 October 2026; doi:10.46586/tches.v2026.i4.397-422',
   },
   {
+    id: 'garg-2026',
+    short: 'Garg, ePrint 2026/3113',
+    title: 'It Works in Practice, But Does It Work in Theory? An Audit of Lattice-Based Signatures',
+    publisher: 'Radhika Garg — IACR ePrint',
+    url: 'https://eprint.iacr.org/2026/3113',
+    kind: 'research',
+    published: '2026-11-29',
+    datePrecision: 'day',
+    status: 'Theoretical preprint; proof-gap analysis, not an attack or a standards change',
+    identifier: 'ePrint 2026/3113, received 29 November 2026',
+  },
+  {
     id: 'fips204',
     short: 'FIPS 204',
     title: 'FIPS 204: Module-Lattice-Based Digital Signature Standard',
@@ -264,6 +276,13 @@ export const CLAIMS: Record<string, Claim> = {
       'A November 2026 paper gives quantum algorithms for search Module-LWE and Module-SIS over power-of-two cyclotomic rings that are quasi-polynomial as the ring degree grows; its authors call them galactic and state they are not practical for the ML-KEM and ML-DSA parameter sets.',
     sourceId: 'galactic-2026',
     locator: 'Abstract; Overview, Limitations',
+  },
+  gargExactSigner: {
+    id: 'gargExactSigner',
+    statement:
+      'For ML-DSA as standardized in FIPS 204 (uniform masking box, integer rejection check) the audit finds the signer exactly matches the proof; the approximation gaps it measures concern Falcon and hyperball or discrete-Gaussian Dilithium variants.',
+    sourceId: 'garg-2026',
+    locator: 'ML-DSA analysis',
   },
   refinedMsis: {
     id: 'refinedMsis',

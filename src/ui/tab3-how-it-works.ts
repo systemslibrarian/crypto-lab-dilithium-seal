@@ -71,6 +71,8 @@ const STEPS: StepInfo[] = [
       <h3 class="mt-2">The loop you cannot see, measured</h3>
       <div id="mount-timing-variability" class="viz-mount"></div>
 
+      <p class="mt-1 annot" id="exact-signer-note"><span class="annot-label">Research update — 8 December 2026 (theoretical preprint · bounds conditional on the stated query budget):</span> Garg's audit of lattice-based signatures ${cite('gargExactSigner')} asks whether real signers sample exactly the distribution their security proofs assume. For ML-DSA as standardized in FIPS 204, they do: the masking vector y is drawn uniformly from a box and the abort test is an integer comparison, and the paper reports that "All three errors for standardized ML-DSA are zero." The approximation gaps it measures concern other designs, namely Falcon's Gaussian sampler and hyperball or discrete-Gaussian variants of Dilithium such as Dilithium-G, not the ML-DSA implemented here. The paper reports no attack or forgery, and this demo does not execute its analysis.</p>
+
       <details class="math-details">
         <summary>Show the exact FIPS 204 algebra</summary>
         <div class="math-block">

@@ -1,0 +1,10 @@
+{
+  "capturedFrom": "main @ 970a981 (pre-edit build); #exact-signer-note and any 2026/3113 source rows removed; How It Works → step 3 (Signing) opened",
+  "capturedAt": "2026-12-08",
+  "homeSha256": "c12f51d0e9bdb5223a47285a33c5f2d71ab2f64184cd53471e75eede44392aa1",
+  "homeLength": 5085,
+  "signingStepSha256": "14947d19a86951e6439938eb1b3b59994c2dc92520b7eca2788497c0456c6f30",
+  "signingStepLength": 3730,
+  "textContentSha256": "4ee1581af000dcdf131ffafa4668c3fd53f3aa62ee58598983cdc914cc36cd71",
+  "textContentLength": 18074
+}

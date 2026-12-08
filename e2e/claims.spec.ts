@@ -964,3 +964,104 @@ test('the Compare tab never states an unmeasured speed ratio', async ({ page }) 
   await expect(content).not.toContainText('typically 10–50× faster');
   await expect(content).not.toContainText(/\d+\s*[–-]\s*\d+×\s*faster/);
 });
+
+/* ------------------------------------------------------------------ *
+ * 8 December 2026 — exact-signer note (ePrint 2026/3113)
+ * ------------------------------------------------------------------ *
+ * Expected strings come from the source: Garg, "It Works in Practice, But Does
+ * It Work in Theory? An Audit of Lattice-Based Signatures", ePrint 2026/3113,
+ * received 2026-11-29. Its ML-DSA analysis states "All three errors for
+ * standardized ML-DSA are zero" (uniform masking box, integer rejection
+ * check); the inexact cases are Falcon and hyperball / discrete-Gaussian
+ * Dilithium variants (Dilithium-G); §1.2 claims no attack.
+ */
+import { readFileSync as readGargFile } from 'node:fs';
+import { dirname as gargDirname, join as gargJoin } from 'node:path';
+import { fileURLToPath as gargUrl } from 'node:url';
+
+const GARG_DIR = gargDirname(gargUrl(import.meta.url));
+const GARG_URL = 'https://eprint.iacr.org/2026/3113';
+const GARG_LABEL = 'theoretical preprint · bounds conditional on the stated query budget';
+const GARG_STANDARDIZED = /(ML-DSA|FIPS 204|FN-DSA|Falcon|ML-KEM|AES|X25519|P-256|P-384)/;
+const GARG_NEGATED = /\bnot (?:a |an )?(?:mathematical |general )?(?:break|broken)\b/gi;
+function gargBreakWords(text: string): string[] {
+  const cleaned = text.replace(GARG_NEGATED, 'NEGATED');
+  const hits: string[] = [];
+  for (const m of cleaned.matchAll(/\b(broken|break|breaks|insecure)\b/gi)) {
+    const window = cleaned.slice(Math.max(0, m.index! - 80), m.index! + 80);
+    if (GARG_STANDARDIZED.test(window)) hits.push(window);
+  }
+  return hits;
+}
+const gargNorm = (s: string) => s.replace(/\s+/g, ' ').trim();
+const GARG_REMOVE = `document.getElementById('exact-signer-note')?.remove(); document.querySelectorAll('li, tr, dd, p').forEach((n) => { if (/2026\\/3113|gargExactSigner|garg-2026/.test(n.textContent || '') && n.id !== 'step-body-2') n.remove(); });`;
+
+async function openSigningStep(page: Page) {
+  await page.goto('./');
+  await page.locator('#tab-btn-how-it-works').click();
+  await page.locator('#step-btn-2').click();
+}
+async function gargNote(page: Page) {
+  await openSigningStep(page);
+  const note = page.locator('#exact-signer-note');
+  await expect(note).toBeVisible();
+  return gargNorm(await note.innerText());
+}
+
+test.describe('Exact-signer note (ePrint 2026/3113)', () => {
+  test('(a) source ID and official link', async ({ page }) => {
+    const t = await gargNote(page);
+    expect(t).toContain('ePrint 2026/3113');
+    expect(t).toContain('Garg');
+    await expect(page.locator('#exact-signer-note a')).toHaveAttribute('href', GARG_URL);
+  });
+
+  test('(b) date and classification', async ({ page }) => {
+    const t = await gargNote(page);
+    expect(t).toContain('Research update — 8 December 2026');
+    expect(t).toContain(GARG_LABEL);
+  });
+
+  test('(c) says standardized ML-DSA is exact and the gaps concern other designs', async ({ page }) => {
+    const t = await gargNote(page);
+    for (const s of ['For ML-DSA as standardized in FIPS 204, they do', 'uniformly from a box', 'integer comparison', '"All three errors for standardized ML-DSA are zero."', 'Falcon', 'Dilithium-G', 'not the ML-DSA implemented here', 'no attack or forgery', 'does not execute']) {
+      expect(t).toContain(s);
+    }
+    // It sits in the signing (Fiat–Shamir with aborts) step.
+    await expect(page.locator('#step-body-2 #exact-signer-note')).toHaveCount(1);
+  });
+
+  test('(d) no break/insecure wording next to a standardized primitive', async ({ page }) => {
+    expect(gargBreakWords(await gargNote(page))).toEqual([]);
+  });
+
+  test('(e) lab outputs are unchanged apart from the note', async ({ page }) => {
+    const baseline = JSON.parse(readGargFile(gargJoin(GARG_DIR, 'claims-baseline.json'), 'utf8'));
+    await page.goto('./');
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(800);
+    const sha = (s: string) => createHash('sha256').update(s).digest('hex');
+    const home = gargNorm(String(await page.evaluate(`${GARG_REMOVE} document.body.innerText`)));
+    await page.locator('#tab-btn-how-it-works').click();
+    await page.locator('#step-btn-2').click();
+    await page.waitForTimeout(800);
+    const step = gargNorm(String(await page.evaluate(`${GARG_REMOVE} document.getElementById('step-body-2').textContent`)));
+    const all = gargNorm(String(await page.evaluate(`${GARG_REMOVE} document.body.textContent`)));
+    expect(sha(home)).toBe(baseline.homeSha256);
+    expect(sha(step)).toBe(baseline.signingStepSha256);
+    expect(sha(all)).toBe(baseline.textContentSha256);
+  });
+
+  test('(f) README carries the same citation and label', () => {
+    const readme = readGargFile(gargJoin(GARG_DIR, '..', 'README.md'), 'utf8');
+    const start = readme.indexOf('### Research update — 8 December 2026');
+    expect(start).toBeGreaterThan(-1);
+    const section = readme.slice(start, readme.indexOf('\n### ', start + 5));
+    expect(section).toContain(`[Garg, ePrint 2026/3113](${GARG_URL})`);
+    expect(section.toLowerCase()).toContain(GARG_LABEL);
+    expect(section).toContain('"All three errors for standardized ML-DSA are zero."');
+    expect(section).toContain('not the ML-DSA this demo implements');
+    expect(gargBreakWords(section)).toEqual([]);
+    expect(readme).not.toMatch(/opencryptology\.org|utm_/);
+  });
+});
