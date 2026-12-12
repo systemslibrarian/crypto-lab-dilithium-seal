@@ -185,11 +185,11 @@ test('FIPS 204 sizes agree across the About table, the Compare table and the par
     expect(row, `Compare table row for ${variant}`).toBeTruthy();
     expect(num(row!.cells[0]), `${variant} public key size in Compare`).toBe(table1[variant].publicKey);
     expect(num(row!.cells[1]), `${variant} signature size in Compare`).toBe(table1[variant].signature);
-    expect(row!.cells[2], `${variant} must be marked quantum safe`).toBe('Yes');
+    expect(row!.cells[2], `${variant} must describe quantum resistance as a design goal`).toBe('Designed to resist');
   }
-  // Every classical scheme in the same table must be marked NOT quantum safe.
+  // Every classical scheme in the same table must name its Shor vulnerability.
   for (const name of ['RSA-PSS-2048', 'ECDSA P-256', 'Ed25519']) {
-    expect(compare.find((r) => r.name === name)!.cells[2], `${name} quantum safe cell`).toBe('No');
+    expect(compare.find((r) => r.name === name)!.cells[2], `${name} quantum threat cell`).toBe('Vulnerable to Shor');
   }
 
   // The Sign & Verify pills render the same numbers through formatBytes().
