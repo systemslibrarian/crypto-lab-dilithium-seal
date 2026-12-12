@@ -210,8 +210,8 @@ export function renderFiatShamir(host: HTMLElement): void {
 
 // ── Module-LWE "shrink the error" visual ────────────────────────────────────
 // t = A·s + e. Real modular arithmetic; a slider scales the error e. At e=0 the
-// system is a plain linear system (Gaussian elimination solves it instantly);
-// with e present, recovering s is Module-LWE — no efficient (quantum) algorithm.
+// system is a plain linear system. Nonzero e changes the equations, but this
+// tiny displayed scalar instance remains easy and does not model attack cost.
 export function renderModuleLWE(host: HTMLElement): void {
   const q = 97;
   const s = [3, 1, 2]; // secret (small)
@@ -250,8 +250,8 @@ export function renderModuleLWE(host: HTMLElement): void {
     } else {
       verdict.className = 'mlwe-verdict hard';
       verdict.innerHTML =
-        '<span class="badge badge-pass">✓ ERROR PRESENT → HARD</span> ' +
-        'The small error e hides s. Recovering it is <strong>Module-LWE</strong> — the best known classical <em>and</em> quantum algorithms are exponential. This is the wall Shor cannot climb.';
+        '<span class="badge badge-pass">ERROR PRESENT → NOISY EQUATIONS</span> ' +
+        'Ignoring e now solves a different problem: A·x = t. When A is invertible its solution is x = s + A⁻¹e, not generally s. Here e and s are displayed and the toy remains easy. In real Module-LWE, small errors are secret, entries are polynomials, and hardness is a parameter-dependent assumption.';
     }
   }
 
@@ -260,8 +260,8 @@ export function renderModuleLWE(host: HTMLElement): void {
       ${fidelityBadge('model', 'module-lwe')}
       <p class="text-sm text-muted">
         ML-DSA's public key has the shape <strong>t = A·s₁ + s₂</strong>: a public matrix
-        <strong>A</strong> times the secret, plus a small error. Drag the slider to change the error
-        and watch the problem flip between trivially solvable and hard.
+        <strong>A</strong> times the secret, plus a small error. Drag the slider to see how the error
+        changes the public equations. The slider does not turn this toy into a hard cryptographic instance.
       </p>
       <p class="text-sm text-muted">
         <strong>The numbers below are invented for legibility.</strong> This is a 3×3 integer system
@@ -288,8 +288,8 @@ export function renderModuleLWE(host: HTMLElement): void {
           <p class="text-sm">RSA (factoring) and ECDSA (discrete log) — periodic structure a quantum computer finds in polynomial time.</p>
         </div>
         <div class="mlwe-contrast-col safe">
-          <div class="mlwe-contrast-h">Shor <strong>fails</strong></div>
-          <p class="text-sm">Module-LWE / Module-SIS have no periodic structure for Shor to find. At ML-DSA's sizes, no known quantum attack does more than modestly speed up the best classical ones. The asymptotically fast quantum algorithms published in November 2026 apply only as the ring degree grows far past n = 256 ${cite('galacticModule')}.</p>
+          <div class="mlwe-contrast-h">Lattice <strong>assumptions</strong></div>
+          <p class="text-sm">Shor's factoring and discrete-log algorithms do not give an efficient attack on ML-DSA. Lattices are periodic mathematical objects, so "no periodic structure" would be misleading. The November 2026 quantum research improves asymptotic scaling in the ring degree but is impractical for current ML-DSA parameters ${cite('galacticModule')}. Future improvements remain a research question.</p>
         </div>
       </div>
     </div>`;

@@ -34,13 +34,13 @@ export function renderCompare(container: HTMLElement): void {
       <p class="text-sm text-muted mb-1">Size comparison across classical and post-quantum digital signature schemes. ML-DSA sizes are FIPS 204 Table 2 ${cite('sizes')}; the SLH-DSA row is FIPS 205 and the classical rows are their own standards.</p>
 
       <table class="comparison-table" tabindex="0">
-        <caption class="sr-only">Public key size, signature size, quantum safety, and hardness assumption for classical and post-quantum signature schemes.</caption>
+        <caption class="sr-only">Public key size, signature size, post-quantum design status, and hardness assumption for classical and post-quantum signature schemes.</caption>
         <thead>
           <tr>
             <th scope="col">Scheme</th>
             <th scope="col">Public Key</th>
             <th scope="col">Signature</th>
-            <th scope="col">Quantum Safe</th>
+            <th scope="col">Post-quantum design</th>
             <th scope="col">Assumption</th>
           </tr>
         </thead>
@@ -50,12 +50,13 @@ export function renderCompare(container: HTMLElement): void {
               <th scope="row"><strong>${s.name}</strong></th>
               <td>${s.publicKey.toLocaleString()} B</td>
               <td>${s.signature.toLocaleString()} B</td>
-              <td class="${s.quantumSafe ? 'quantum-yes' : 'quantum-no'}">${s.quantumSafe ? 'Yes' : 'No'}</td>
+              <td class="${s.quantumSafe ? 'quantum-yes' : 'quantum-no'}">${s.quantumSafe ? 'Designed to resist' : 'Vulnerable to Shor'}</td>
               <td class="text-muted">${s.assumption}</td>
             </tr>
           `).join('')}
         </tbody>
       </table>
+      <p class="text-sm text-muted mt-1">A post-quantum design is a security goal under assumptions, not immunity to every future attack. For ML-DSA, the Module-SIS label abbreviates the SelfTargetMSIS variant identified in <a href="https://doi.org/10.6028/NIST.FIPS.204">FIPS 204, §3.2</a>.</p>
     </div>
 
     <div class="card">

@@ -24,16 +24,16 @@ const STEPS: StepInfo[] = [
   {
     title: 'The Two Hard Problems',
     body: `
-      <p>ML-DSA rests on two lattice problems simultaneously:</p>
+      <p>Two lattice-problem families explain ML-DSA's foundation. FIPS 204, §3.2 names MLWE and the SelfTargetMSIS variant of MSIS as its computational assumptions:</p>
       <div class="math-block">
         <div class="label-tag">Module-LWE (Learning With Errors)</div>
-        Given random matrix <strong>A</strong> and vector <strong>t = As + e</strong>, recover <strong>s</strong>.
-        The "error" e makes this hard — even for quantum computers.
+        Given random matrix <strong>A</strong> and vector <strong>t = As + e (mod q)</strong>, recover <strong>s</strong>.
+        Entries are polynomials, arithmetic wraps modulo q, and the small error e is unknown. Appropriate parameters are believed to make recovery hard for classical and quantum attackers.
       </div>
       <div class="math-block">
         <div class="label-tag">Module-SIS (Short Integer Solution)</div>
-        Given random matrix <strong>A</strong>, find a short vector <strong>x</strong> such that <strong>Ax = 0 (mod q)</strong>.
-        "Short" means small coefficients — finding one is computationally intractable.
+        Given random matrix <strong>A</strong>, find a short, <strong>nonzero</strong> vector <strong>x</strong> such that <strong>Ax = 0 (mod q)</strong>.
+        "Short" means a specified norm bound; the zero vector is excluded. Hardness depends on the parameters. This plain MSIS equation introduces the family, not the complete SelfTargetMSIS assumption used for ML-DSA.
       </div>
       <p class="mt-1">At ML-DSA's parameter sets, no known quantum algorithm solves either problem efficiently. Shor's algorithm, which breaks RSA and ECDSA, does not apply to lattice problems. This is why ML-DSA is considered post-quantum secure. Quantum algorithms that are asymptotically fast on these problems were published in November 2026, but only as the ring degree grows far beyond ML-DSA's n = 256 ${cite('galacticModule')}. (See step 5 for an interactive "why" and what that result does and does not change.)</p>
     `,
@@ -125,10 +125,10 @@ const STEPS: StepInfo[] = [
     `,
   },
   {
-    title: 'Why Quantum Computers Fail',
+    title: 'What Post-Quantum Security Means',
     viz: 'module-lwe',
     body: `
-      <p>Shor's algorithm breaks RSA and ECDSA because their security relies on <strong>factoring</strong> and <strong>discrete logarithm</strong> — problems with efficient quantum algorithms. ML-DSA is fundamentally different. <strong>Drag the error slider below</strong> to feel why the lattice problem is hard.</p>
+      <p>Shor's algorithm supplies efficient quantum algorithms for <strong>factoring</strong> and <strong>discrete logarithms</strong>, which threaten RSA and ECDSA on sufficiently capable hardware. That result does not settle the difficulty of ML-DSA's lattice assumptions. <strong>Drag the error slider below</strong> to see how unknown errors change a tiny modular system. This illustrates the problem; it cannot demonstrate quantum resistance.</p>
 
       <div id="mount-module-lwe" class="viz-mount"></div>
 

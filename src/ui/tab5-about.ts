@@ -57,6 +57,8 @@ export function renderAbout(container: HTMLElement): void {
         <li><a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener">NIST FIPS 203 — ML-KEM (Module-Lattice-Based Key-Encapsulation Mechanism Standard)</a></li>
         <li><a href="https://csrc.nist.gov/pubs/fips/205/final" target="_blank" rel="noopener">NIST FIPS 205 — SLH-DSA (Stateless Hash-Based Digital Signature Standard)</a></li>
         <li><a href="https://pq-crystals.org/dilithium/" target="_blank" rel="noopener">CRYSTALS-Dilithium — original submission to NIST PQC</a></li>
+        <li><a href="https://ceoeconomy.com/article/lattice-post-quantum-cryptography-explained-ml-kem-ml-dsa" target="_blank" rel="noopener">CEO Economy, Lattice cryptography explained (10 December 2026)</a> — supplied introductory reading; FIPS 203 and 204 provide the precise KEM and signature definitions.</li>
+        <li><a href="https://cirg.org/statements/1/" target="_blank" rel="noopener">Cryptography Incident Review Group, Initial Assessment of Anthropic’s Findings (30 November 2026)</a> — assessment of the reported structured-lattice quantum attack and its impractical cost for current standards.</li>
         <li><a href="https://www.npmjs.com/package/@noble/post-quantum" target="_blank" rel="noopener">@noble/post-quantum — npm package by Paul Miller</a></li>
       </ul>
     </div>

@@ -12,7 +12,7 @@ export function renderPQCTrio(container: HTMLElement): void {
   container.innerHTML = `
     <div class="card">
       <h2>The NIST Post-Quantum Cryptography Trio</h2>
-      <p class="text-sm text-muted mb-1">Three standards published in August 2024 form a complete post-quantum cryptographic toolkit.</p>
+      <p class="text-sm text-muted mb-1">Three standards published in August 2024 cover two different jobs: establishing shared secrets and authenticating data with signatures. Secure applications also need symmetric encryption, key management, and a defined protocol.</p>
 
       <div class="trio-grid">
         <div class="trio-card">
@@ -24,7 +24,7 @@ export function renderPQCTrio(container: HTMLElement): void {
         <div class="trio-card current">
           <h3>ML-DSA</h3>
           <div class="fips">FIPS 204 — Digital Signatures ← this demo</div>
-          <p>Lattice-based digital signatures for authentication and integrity. Based on Module-LWE + Module-SIS.</p>
+          <p>Lattice-based digital signatures for authentication and integrity. Based on MLWE and SelfTargetMSIS assumptions. A signature authenticates data; it does not encrypt it.</p>
         </div>
         <div class="trio-card">
           <h3>SLH-DSA</h3>
@@ -36,19 +36,20 @@ export function renderPQCTrio(container: HTMLElement): void {
     </div>
 
     <div class="card">
-      <h2>A Complete Post-Quantum System</h2>
+      <h2>How Key Establishment and Signatures Fit Together</h2>
       ${fidelityBadge('concept', 'workflow')}
-      <p class="text-sm text-muted mb-1">How all three standards work together for authenticated, confidential, post-quantum secure communication.</p>
+      <p class="text-sm text-muted mb-1">This conceptual workflow combines ML-KEM, ML-DSA, and AES-GCM. It sketches their roles rather than specifying a complete protocol. SLH-DSA is a separate signature option, not a required extra step. The parties must first obtain trusted verification keys.</p>
 
       <div class="workflow">
-        <div class="wf-step"><span class="wf-text">Bob publishes his <strong>ML-DSA public key</strong> (identity) and <strong>ML-KEM public key</strong> (encryption).</span></div>
-        <div class="wf-step"><span class="wf-text">Alice verifies Bob's <strong>ML-DSA signature</strong> on his ML-KEM public key — authenticated key exchange.</span></div>
+        <div class="wf-step"><span class="wf-text">Bob publishes his <strong>ML-DSA verification key</strong> and <strong>ML-KEM encapsulation key</strong>.</span></div>
+        <div class="wf-step"><span class="wf-text">Using a trusted copy of Bob's verification key, Alice checks his <strong>ML-DSA signature</strong> binding his ML-KEM key to the intended identity and protocol context.</span></div>
         <div class="wf-step"><span class="wf-text">Alice <strong>encapsulates a shared secret</strong> using Bob's ML-KEM public key (kyber-vault).</span></div>
-        <div class="wf-step"><span class="wf-text">Alice encrypts her message with <strong>AES-256-GCM</strong> using the shared secret.</span></div>
+        <div class="wf-step"><span class="wf-text">The protocol derives an <strong>AES-256-GCM</strong> key from the shared secret and context. Alice encrypts with a nonce unique for that key.</span></div>
         <div class="wf-step"><span class="wf-text">Alice <strong>signs the ciphertext</strong> with her ML-DSA private key.</span></div>
         <div class="wf-step"><span class="wf-text">Bob <strong>verifies</strong> Alice's signature, <strong>decapsulates</strong> the shared secret, <strong>decrypts</strong> the message.</span></div>
-        <div class="wf-step"><span class="wf-text"><strong>Result:</strong> authenticated, confidential, post-quantum secure end-to-end communication.</span></div>
+        <div class="wf-step"><span class="wf-text"><strong>Goal:</strong> authenticated, confidential communication. Achieving it also depends on transcript binding, replay handling, trusted keys, and secure implementations.</span></div>
       </div>
+      <p class="text-sm text-muted mt-1">For KEM composition and authentication requirements, see <a href="https://doi.org/10.6028/NIST.SP.800-227">NIST SP 800-227, §§4 and 5.2</a>.</p>
     </div>
 
     <div class="card">
