@@ -15,6 +15,8 @@ The "How It Works" tab now opens with a plain-language "prove you know a secret 
 
 ## Document Seal Verification Scope
 
+Editing the document or signer label, changing the parameter set, or generating another key clears the displayed seal and disables export. Seal the current draft again before exporting.
+
 The seal signs only the UTF-8 document content. A normal successful verdict means the content signature verifies under the public key included in that package; it does not authenticate the signer label or timestamp, which are unsigned/unverified. The package alone does not bind that key to a trusted identity. Both sealing and pasted-JSON verification show this scope, including after metadata-only edits. The existing identity-substitution lesson remains applicable. The stored SHA-256 hash is an unsigned convenience check: editing it can cause a hash mismatch even if the content signature remains valid.
 
 ## Live Demo

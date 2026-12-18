@@ -166,19 +166,27 @@ function selectVariant(v: MLDSAVariant, container: HTMLElement): void {
  */
 function resetKeyMaterial(): void {
   keyPair = null;
-  lastSealedDoc = null;
 
   clearSignatureState();
-  for (const id of ['btn-sign', 'btn-seal', 'btn-export-seal', 'btn-tamper-seal', 'btn-forge-seal']) {
+  clearSealState();
+  for (const id of ['btn-sign', 'btn-seal']) {
     const btn = document.getElementById(id) as HTMLButtonElement | null;
     if (btn) btn.disabled = true;
   }
-  const seal = document.getElementById('seal-output');
-  if (seal) seal.innerHTML = '';
 
   const keygen = document.getElementById('keygen-output');
   if (keygen) {
     keygen.innerHTML = `<p class="text-sm text-muted mt-1" id="variant-reset-note">Parameter set is now ${getSelectedVariant().toUpperCase()} — generate a new keypair to use it. Keys and signatures are bound to one parameter set.</p>`;
+  }
+}
+
+const sealResultActions = ['btn-export-seal', 'btn-tamper-seal', 'btn-forge-seal'];
+
+function clearSealState(): void {
+  lastSealedDoc = null;
+  document.getElementById('seal-output')!.replaceChildren();
+  for (const id of sealResultActions) {
+    (document.getElementById(id) as HTMLButtonElement).disabled = true;
   }
 }
 
@@ -247,6 +255,9 @@ function bindEvents(): void {
   document.getElementById('seal-json-input')!.addEventListener('input', () => {
     document.getElementById('seal-verify-output')!.replaceChildren();
   });
+  for (const id of ['doc-input', 'signer-name']) {
+    document.getElementById(id)!.addEventListener('input', clearSealState);
+  }
   document.getElementById('btn-keygen')!.addEventListener('click', handleKeyGen);
   document.getElementById('btn-sign')!.addEventListener('click', handleSign);
   document.getElementById('btn-verify')!.addEventListener('click', handleVerify);
@@ -284,6 +295,7 @@ async function handleKeyGen(): Promise<void> {
   const btn = document.getElementById('btn-keygen') as HTMLButtonElement;
 
   btn.disabled = true;
+  clearSealState();
   output.innerHTML = `<span class="spinner"></span> Generating ${getSelectedVariant().toUpperCase()} keypair…`;
 
   const start = performance.now();
@@ -299,6 +311,7 @@ async function handleKeyGen(): Promise<void> {
   // The new keypair has signed nothing yet — retire the previous run's
   // signature, its verdict, and the controls that act on it.
   clearSignatureState();
+  clearSealState();
 
   const pub = keyPair.publicKey.length;
   const priv = keyPair.privateKey.length;
@@ -416,25 +429,29 @@ async function handleSeal(): Promise<void> {
   const docText = (document.getElementById('doc-input') as HTMLTextAreaElement).value;
 
   const output = document.getElementById('seal-output')!;
-  output.innerHTML = `<span class="spinner"></span> Sealing document…`;
+  clearSealState();
+  const notice = document.createTextNode('Sealing document…');
+  output.append(notice);
 
-  lastSealedDoc = await sealDocument(docText, keyPair.privateKey, keyPair.publicKey, signerName, getSelectedVariant());
-
-  const result = await verifyDocument(lastSealedDoc);
+  const sealed = await sealDocument(docText, keyPair.privateKey, keyPair.publicKey, signerName, getSelectedVariant());
+  if (notice.parentNode !== output) return;
+  const result = await verifyDocument(sealed);
+  if (notice.parentNode !== output) return;
+  lastSealedDoc = result.valid ? sealed : null;
 
   output.innerHTML = `
     <div class="text-sm mt-1"><strong>Content hash (SHA-256):</strong> <span class="text-muted">— a fast local integrity check, not the security</span></div>
-    <div class="output">${escapeHTML(lastSealedDoc.contentHash)}</div>
-    <div class="text-sm"><strong>Signature</strong> (${atob(lastSealedDoc.signature).length} bytes, truncated): <span class="text-muted">— this is what proves authenticity</span></div>
-    <div class="output">${escapeHTML(lastSealedDoc.signature.slice(0, 80))}…</div>
+    <div class="output">${escapeHTML(sealed.contentHash)}</div>
+    <div class="text-sm"><strong>Signature</strong> (${atob(sealed.signature).length} bytes, truncated): <span class="text-muted">— this is what proves authenticity</span></div>
+    <div class="output">${escapeHTML(sealed.signature.slice(0, 80))}…</div>
     <div class="mt-1"><span class="badge ${result.valid ? 'badge-pass' : 'badge-fail'}">${result.valid ? '✓ SEALED & VERIFIED — CONTENT ONLY' : '✗ SEAL VERIFICATION FAILED'}</span></div>
     <p class="text-sm text-muted mt-1">${escapeHTML(result.explanation)} ${cite('identityBinding')}</p>
-    <p class="text-sm text-muted">Now press <strong>Tamper &amp; Verify</strong> to see which of these two actually catches an edit.</p>
+    ${result.valid ? '<p class="text-sm text-muted">Now press <strong>Tamper &amp; Verify</strong> to see which of these two actually catches an edit.</p>' : ''}
   `;
 
-  (document.getElementById('btn-export-seal') as HTMLButtonElement).disabled = false;
-  (document.getElementById('btn-tamper-seal') as HTMLButtonElement).disabled = false;
-  (document.getElementById('btn-forge-seal') as HTMLButtonElement).disabled = false;
+  for (const id of sealResultActions) {
+    (document.getElementById(id) as HTMLButtonElement).disabled = !result.valid;
+  }
 }
 
 function handleExportSeal(): void {
@@ -450,9 +467,10 @@ function handleExportSeal(): void {
 }
 
 async function handleTamperSeal(): Promise<void> {
-  if (!lastSealedDoc) return;
+  const original = lastSealedDoc;
+  if (!original) return;
 
-  const tamperedContent = lastSealedDoc.content.replace(/\b\w+\b/, 'TAMPERED');
+  const tamperedContent = original.content.replace(/\b\w+\b/, 'TAMPERED');
 
   // Lesson 1: tamper WITHOUT touching the stored hash — the ML-DSA signature
   // ALONE must catch it. We rebuild the hash from the (now tampered) content so
@@ -460,15 +478,16 @@ async function handleTamperSeal(): Promise<void> {
   // thing that fails. This proves authenticity comes from the signature, not the hash.
   const hashHidesTamper = await recomputeHashFor(tamperedContent);
   const sigOnlyDoc: SealedDocument = {
-    ...lastSealedDoc,
+    ...original,
     content: tamperedContent,
     contentHash: hashHidesTamper, // make the hash agree with the tampered text
   };
   const sigOnly = await verifyDocument(sigOnlyDoc);
 
   // Lesson 2: the realistic case — hash is left stale, so BOTH signals fire.
-  const bothDoc: SealedDocument = { ...lastSealedDoc, content: tamperedContent };
+  const bothDoc: SealedDocument = { ...original, content: tamperedContent };
   const both = await verifyDocument(bothDoc);
+  if (lastSealedDoc !== original) return;
 
   const output = document.getElementById('seal-output')!;
   output.innerHTML += `
@@ -517,13 +536,14 @@ async function handleTamperSeal(): Promise<void> {
  * that simply is not Alice's.
  */
 async function handleForgeSeal(): Promise<void> {
-  if (!lastSealedDoc) return;
+  const original = lastSealedDoc;
+  if (!original) return;
   const output = document.getElementById('seal-output')!;
   const button = document.getElementById('btn-forge-seal') as HTMLButtonElement;
   button.disabled = true;
 
   const variant = getSelectedVariant();
-  const forgedContent = lastSealedDoc.content.replace(
+  const forgedContent = original.content.replace(
     /\b\w+\b/,
     'FORGED'
   );
@@ -532,10 +552,12 @@ async function handleForgeSeal(): Promise<void> {
   try {
     attacker = await generateKeyPair(variant);
   } catch (err) {
+    if (lastSealedDoc !== original) return;
     if (!renderRandomnessFailure(output, err)) throw err;
     button.disabled = false;
     return;
   }
+  if (lastSealedDoc !== original) return;
 
   // A real seal, made with a real key. Nothing here is faked — that is the
   // whole point, and it is why the verdict below is a genuine ✓.
@@ -543,12 +565,13 @@ async function handleForgeSeal(): Promise<void> {
     forgedContent,
     attacker.privateKey,
     attacker.publicKey,
-    lastSealedDoc.signerLabel,
+    original.signerLabel,
     variant
   );
   const result = await verifyDocument(forged);
+  if (lastSealedDoc !== original) return;
 
-  const originalKey = lastSealedDoc.publicKey;
+  const originalKey = original.publicKey;
   const forgedKey = forged.publicKey;
 
   output.innerHTML += `
