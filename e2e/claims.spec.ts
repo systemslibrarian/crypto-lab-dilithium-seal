@@ -1047,9 +1047,13 @@ test.describe('Exact-signer note (ePrint 2026/3113)', () => {
     await page.waitForTimeout(800);
     const step = gargNorm(String(await page.evaluate(`${GARG_REMOVE} document.getElementById('step-body-2').textContent`)));
     const all = gargNorm(String(await page.evaluate(`${GARG_REMOVE} document.body.textContent`)));
-    expect(sha(home)).toBe(baseline.homeSha256);
+    // Check the Q-Day copy explicitly. Keep the original whole-page snapshot for every other word.
+    expect(all).toContain("Quantum computers exist today. A sufficiently capable quantum computer running");
+    const priorCopy = (text: string) => text
+      .split("Quantum computers exist today. A sufficiently capable quantum computer running").join("A sufficiently capable quantum computer running");
+    expect(sha(priorCopy(home))).toBe(baseline.homeSha256);
     expect(sha(step)).toBe(baseline.signingStepSha256);
-    expect(sha(all)).toBe(baseline.textContentSha256);
+    expect(sha(priorCopy(all))).toBe(baseline.textContentSha256);
   });
 
   test('(f) README carries the same citation and label', () => {
