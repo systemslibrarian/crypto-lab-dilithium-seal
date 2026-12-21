@@ -13,6 +13,7 @@ import { initTabs, type Tab } from './ui/tabs';
 // round trip. The other four are dynamic — see their `load` thunks below.
 import { renderSignVerify } from './ui/tab1-sign-verify';
 import { renderStandardsStrip } from './ui/provenance';
+import { renderFurtherReading } from './ui/reading';
 
 /**
  * Four of these five panels are code no first-time visitor executes: the
@@ -62,6 +63,9 @@ function initThemeToggle(): void {
 
 const strip = document.getElementById('standards-strip');
 if (strip) renderStandardsStrip(strip);
+
+const reading = document.getElementById('standards-reading-list');
+if (reading) renderFurtherReading(reading);
 
 initTabs(tabs);
 initThemeToggle();

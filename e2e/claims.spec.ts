@@ -976,6 +976,7 @@ test('the Compare tab never states an unmeasured speed ratio', async ({ page }) 
  * Dilithium variants (Dilithium-G); §1.2 claims no attack.
  */
 import { readFileSync as readGargFile } from 'node:fs';
+import { expectFurtherReading } from './reading-check';
 import { dirname as gargDirname, join as gargJoin } from 'node:path';
 import { fileURLToPath as gargUrl } from 'node:url';
 
@@ -1040,6 +1041,10 @@ test.describe('Exact-signer note (ePrint 2026/3113)', () => {
     await page.goto('./');
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(800);
+    // The added bibliography has its own exact-copy and DOI assertions. Preserve
+    // the original hashes for every pre-existing word rather than recapturing them.
+    await expectFurtherReading(page);
+    await page.locator('#further-reading').evaluate((section) => section.remove());
     const sha = (s: string) => createHash('sha256').update(s).digest('hex');
     const home = gargNorm(String(await page.evaluate(`${GARG_REMOVE} document.body.innerText`)));
     await page.locator('#tab-btn-how-it-works').click();

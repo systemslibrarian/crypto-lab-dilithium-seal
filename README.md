@@ -106,6 +106,27 @@ asserted.
 
 [NIST IR 8547](https://csrc.nist.gov/pubs/ir/8547/final) is a **final report**, published 27 October 2026. Its §4 schedule covers quantum-vulnerable public-key algorithms generally: deprecated after 2030 and disallowed under NIST standards and guidelines after 2035. Earlier targets remain for prioritized federal systems: key establishment by 31 December 2030 and digital signatures by 31 December 2031. These are not universal private-sector deadlines. The visible source registry and PQC Trio panel reflect this focused update; the broader standards-review date is unchanged. The same release refreshes compatible Lighthouse/Puppeteer transitive development dependencies to clear the dependency-audit gate; application cryptography and its dependencies are unchanged.
 
+## Further reading
+
+The reading section is visible below every tab, outside `<main>`. Its citations and
+this list use the existing source registry. DOI metadata and catalog identities were
+checked on **21 December 2026 UTC**; the scientific standards-review date is unchanged.
+This bibliographic update does not complete the full literature/Accuracy rollout pass.
+
+The original page-copy snapshot hashes remain unchanged. The snapshot test first
+asserts the complete new bibliography and DOI links independently, then excludes
+only that added section from the legacy snapshot. Reading checks also cover all
+five tabs at 1280px, 380px and 320px under both OS colour preferences. Validation:
+322 unit tests and 159 browser tests passed.
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **Sign & Verify, Compare, How It Works.** National Institute of Standards and Technology (US). *FIPS 204: Module-Lattice-Based Digital Signature Standard*. NIST, 2024. [doi:10.6028/NIST.FIPS.204](https://doi.org/10.6028/NIST.FIPS.204). Catalog CL11488; DOI checked 2026-12-21.
+- **PQC Trio: key establishment.** National Institute of Standards and Technology (US). *FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard*. NIST, 2024. [doi:10.6028/NIST.FIPS.203](https://doi.org/10.6028/NIST.FIPS.203). Catalog CL11489; DOI checked 2026-12-21.
+- **PQC Trio: hash-based signatures.** National Institute of Standards and Technology (US). *FIPS 205: Stateless Hash-Based Digital Signature Standard*. NIST, 2024. [doi:10.6028/NIST.FIPS.205](https://doi.org/10.6028/NIST.FIPS.205). Catalog CL11486; DOI checked 2026-12-21.
+
+<!-- END GENERATED FURTHER READING -->
+
 ## Publishing a reviewed revision
 
 GitHub Pages is published by `.github/workflows/deploy.yml` after its audit,
