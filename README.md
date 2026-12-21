@@ -119,6 +119,9 @@ only that added section from the legacy snapshot. Reading checks also cover all
 five tabs at 1280px, 380px and 320px under both OS colour preferences. Validation:
 322 unit tests and 159 browser tests passed.
 
+The reading-sync commands enable type stripping explicitly so they also work on
+the supported Node 22.12 release, where it is not enabled by default.
+
 <!-- BEGIN GENERATED FURTHER READING -->
 
 - **Sign & Verify, Compare, How It Works.** National Institute of Standards and Technology (US). *FIPS 204: Module-Lattice-Based Digital Signature Standard*. NIST, 2024. [doi:10.6028/NIST.FIPS.204](https://doi.org/10.6028/NIST.FIPS.204). Catalog CL11488; DOI checked 2026-12-21.
