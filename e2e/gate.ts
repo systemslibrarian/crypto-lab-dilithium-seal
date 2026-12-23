@@ -272,8 +272,8 @@ export async function expectNoHorizontalOverflow(page: Page, label: string): Pro
  * This is an oracle that only bites after a drive, which is why the gate this
  * replaces never saw it: `.output` is empty until a keypair exists and only
  * overflows its 160px cap once a key dump is in it, and `.comparison-table`
- * only becomes a scroller below 768px. `#tabs` is the one scroller that is a
- * scroller on arrival, and it passes because it is full of buttons.
+ * only becomes a scroller below 768px. `#tabs` used to be a scroller on
+ * arrival; as the exhibit strip it wraps into rows instead of scrolling.
  */
 export async function expectScrollersReachable(page: Page, label: string): Promise<void> {
   const unreachable = await page.evaluate(() => {

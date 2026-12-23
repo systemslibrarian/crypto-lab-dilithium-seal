@@ -146,31 +146,71 @@ header .subtitle a { color: var(--blue); text-decoration: underline; }
   color: var(--accent);
 }
 
-/* Tabs */
-#tabs {
+/* The exhibit strip (the shared page layout): the five tabs as one row of
+   numbered cells on a desktop and two columns on a phone, the open one
+   underlined in the accent colour. Two departures from the shared CSS, both for
+   WCAG 1.4.11:
+   - --strip-line is #667482, a step lighter than --control-border (#5d6b7a),
+     which measures 2.85:1 against a hovered cell. #667482 measures 3.95:1 on
+     the page, 3.61:1 on a cell and 3.25:1 on a hovered cell.
+   - Each cell draws its top and left line as a real border, not an inset
+     box-shadow, because e2e/nontext.ts judges a tab's boundary by its borders.
+   The list draws the right and bottom edge, so every cell keeps a 3:1 edge. */
+.exhibit-strip { --strip-line: #667482; margin: 1.25rem 0; }
+.exhibit-strip > ol,
+.exhibit-strip[role="tablist"] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.exhibit-strip > ol { margin: 0; }
+.exhibit-strip > ol > li { display: flex; }
+.exhibit-strip-item {
   display: flex;
-  gap: 0.25rem;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 1.5rem;
-  overflow-x: auto;
-}
-#tabs button {
-  font-family: var(--sans);
-  font-size: 0.85rem;
-  padding: 0.5rem 1rem;
-  background: transparent;
-  color: var(--text-muted);
-  border: none;
-  border-bottom: 2px solid transparent;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-top: 1px solid var(--strip-line);
+  border-left: 1px solid var(--strip-line);
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
   cursor: pointer;
-  white-space: nowrap;
-  transition: color 0.15s, border-color 0.15s;
 }
-#tabs button:hover { color: var(--text); }
-#tabs button.active {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-muted); font-size: .68rem; letter-spacing: .08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.exhibit-strip-item[aria-selected="true"],
+.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
+.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--accent); }
+@media (max-width: 760px) {
+  .exhibit-strip > ol,
+  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd),
+  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
+
+/* A click on a tab brings the panel's top to just under the sticky top bar. */
+#tab-content { scroll-margin-top: 4.75rem; }
 
 /* Cards */
 .card {
@@ -183,8 +223,40 @@ header .subtitle a { color: var(--blue); text-decoration: underline; }
 .card h2 { font-size: 1.1rem; margin-bottom: 0.75rem; color: var(--accent); }
 .card h3 { font-size: 0.95rem; margin-bottom: 0.5rem; color: var(--text); }
 
-#further-reading li + li { margin-top: 0.75rem; }
-#further-reading a { overflow-wrap: anywhere; }
+/* The end of the page (the shared page layout): Further reading, Related demos
+   and the scripture footer, in #app's column below <main>. */
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
+#further-reading {
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--text-muted); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--accent);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-muted); text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
+}
 
 /* Pill buttons (variant selectors) */
 .pills {
@@ -581,9 +653,6 @@ textarea:focus, input[type="text"]:focus {
 .text-sm { font-size: 0.82rem; }
 .mono { font-family: var(--mono); }
 
-/* Footer links: UA default link colors fail contrast on the dark background */
-footer a { color: var(--blue); text-decoration: underline; }
-
 /* Focus-visible styles for keyboard navigation (WCAG 2.4.7) */
 .btn:focus-visible,
 .btn-secondary:focus-visible,
@@ -592,10 +661,6 @@ footer a { color: var(--blue); text-decoration: underline; }
   box-shadow: var(--focus-ring);
 }
 .pill:focus-visible {
-  outline: none;
-  box-shadow: var(--focus-ring);
-}
-#tabs button:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
 }
@@ -637,9 +702,6 @@ a:focus-visible {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
-}
-#tabs button {
-  min-height: 44px;
 }
 
 /* Reduced motion */
@@ -892,16 +954,6 @@ a:focus-visible {
 
   header h1 { font-size: 1.4rem; }
 
-  /* Tabs: scroll indicator */
-  #tabs {
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    gap: 0;
-    mask-image: linear-gradient(to right, transparent 0, black 0.5rem, black calc(100% - 1.5rem), transparent);
-  }
-  #tabs::-webkit-scrollbar { display: none; }
-  #tabs button { padding: 0.5rem 0.75rem; font-size: 0.8rem; }
-
   .card { padding: 1rem 0.85rem; }
 
   /* Stack buttons vertically on narrow screens */
@@ -975,17 +1027,6 @@ a:focus-visible {
   line-height: 2;
 }
 
-/* No opacity here: dimming the muted text colour drops it below WCAG AA. */
-.site-footer {
-  text-align: center;
-  padding: 1.5rem;
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  margin-top: 2rem;
-}
-
-.site-footer-links { margin-bottom: 0.75rem; }
-
 /* ── Provenance: claim-level citations and the standards strip ─────────────
    Added with the primary-source registry (src/data/sources.ts). A citation is
    a real link to the document, not a superscript pointing at a bibliography —
@@ -1013,7 +1054,8 @@ a:focus-visible {
 
 .text-yellow { color: var(--yellow); }
 
-/* The always-visible standards status line, between the hero and the tabs. */
+/* The always-visible standards status line: the last row of the hero, above
+   the exhibit strip. */
 .std-strip {
   background-color: var(--surface2);
   border: 1px solid var(--border);
@@ -1028,6 +1070,9 @@ a:focus-visible {
   color: var(--text-muted);
 }
 .std-strip-line strong { color: var(--text); }
+/* Its own row of the hero, 1.25rem below the title block and "Why it matters"
+   at every width: the margin takes back the rest of the hero's clamp() gap. */
+.cl-hero > .std-strip { flex: 0 0 auto; width: 100%; margin: calc(1.25rem - clamp(1rem, 4vw, 3rem)) 0 0; }
 .std-strip-sep { margin: 0 0.35rem; }
 
 /* Tables whose cells hold sentences rather than numbers. Without this the

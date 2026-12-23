@@ -194,9 +194,12 @@
           <p class="cl-hero-why-text">Quantum computers exist today. Fault tolerance controls errors. Q-Day for signatures also requires the scale and speed to forge signatures for real keys. A sufficiently capable quantum computer running Shor's algorithm would break RSA and ECDSA signatures. ML-DSA is <em>designed</em> to resist classical and quantum forgery under lattice-hardness assumptions. Its Module-LWE and Module-SIS foundations include the specific SelfTargetMSIS assumption named in <a href="https://doi.org/10.6028/NIST.FIPS.204">FIPS 204, §3.2</a>. Signing uses a private key; verification uses the public key and does not decrypt the message.</p>
         </aside>
         <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode">🌙</button>
+        <!-- The standards status line belongs to the hero: the edition, errata state and review date that decide
+             whether anything below can be trusted, on screen whichever exhibit is open. -->
+        <div id="standards-strip" class="std-strip"></div>
       </header>
-      <div id="standards-strip" class="std-strip"></div>
-      <nav id="tabs" role="tablist" aria-label="Demo sections"></nav>
+      <!-- The exhibit strip: src/ui/tabs.ts fills it with one numbered tab per exhibit. -->
+      <nav id="tabs" class="exhibit-strip" role="tablist" aria-label="Demo sections"></nav>
       <!-- The tabpanel role must live on its own element. Putting it on <main>
            OVERRODE main's implicit landmark role, leaving the document with no
            main landmark — invisible to the WCAG-tagged axe gate, because
@@ -237,10 +240,10 @@
   </nav>
 
 <!-- END GENERATED RELATED DEMOS -->
+      <footer class="scripture-footer">
+        <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+      </footer>
     </div>
-    <footer class="site-footer">
-      Whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31
-    </footer>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

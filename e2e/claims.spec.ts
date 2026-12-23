@@ -995,13 +995,15 @@ function gargBreakWords(text: string): string[] {
   return hits;
 }
 const gargNorm = (s: string) => s.replace(/\s+/g, ' ').trim();
-// Related demos is generated from src/related.json and replaced the old footer line of links. The test asserts the
-// generated list exactly, then maps it back to that line, so the legacy snapshot keeps covering every other word.
-const RELATED_NOW = 'Related demos Dilithium Reject Falcon Seal SPHINCS+ Ledger Kyber Vault Hybrid Sign';
-const RELATED_BEFORE = 'Related demos: crypto-lab-dilithium-reject · crypto-lab-falcon-seal · crypto-lab-sphincs-ledger · crypto-lab-kyber-vault · crypto-lab-hybrid-sign';
-function priorRelated(text: string): string {
-  expect(text.split(RELATED_NOW)).toHaveLength(2);
-  return text.split(RELATED_NOW).join(RELATED_BEFORE);
+// The shared page layout changed only the page's frame. Each exhibit tab gained a number (aria-hidden, so the tab is
+// still named by its label), which the test checks and then removes. Related demos, generated from src/related.json,
+// and the verse in its standard wording replaced the old footer: the test asserts the new end of the page word for
+// word, then maps it back to the old footer, so the legacy snapshot keeps covering every other word.
+const PAGE_END_NOW = 'Related demos Dilithium Reject Falcon Seal SPHINCS+ Ledger Kyber Vault Hybrid Sign So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31';
+const PAGE_END_BEFORE = 'Related demos: crypto-lab-dilithium-reject · crypto-lab-falcon-seal · crypto-lab-sphincs-ledger · crypto-lab-kyber-vault · crypto-lab-hybrid-sign Whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31';
+function priorLayout(text: string): string {
+  expect(text.endsWith(PAGE_END_NOW)).toBe(true);
+  return text.slice(0, -PAGE_END_NOW.length) + PAGE_END_BEFORE;
 }
 const GARG_REMOVE = `document.getElementById('exact-signer-note')?.remove(); document.querySelectorAll('li, tr, dd, p').forEach((n) => { if (/2026\\/3113|gargExactSigner|garg-2026/.test(n.textContent || '') && n.id !== 'step-body-2') n.remove(); });`;
 
@@ -1053,6 +1055,11 @@ test.describe('Exact-signer note (ePrint 2026/3113)', () => {
     // the original hashes for every pre-existing word rather than recapturing them.
     await expectFurtherReading(page);
     await page.locator('#further-reading').evaluate((section) => section.remove());
+    await expect(page.locator('#tabs .exhibit-strip-num')).toHaveText(['01', '02', '03', '04', '05']);
+    for (const name of ['Sign & Verify', 'Compare', 'How It Works', 'PQC Trio', 'About']) {
+      await expect(page.getByRole('tab', { name, exact: true })).toHaveCount(1);
+    }
+    await page.locator('#tabs .exhibit-strip-num').evaluateAll((numbers) => numbers.forEach((n) => n.remove()));
     const sha = (s: string) => createHash('sha256').update(s).digest('hex');
     const home = gargNorm(String(await page.evaluate(`${GARG_REMOVE} document.body.innerText`)));
     await page.locator('#tab-btn-how-it-works').click();
@@ -1064,9 +1071,9 @@ test.describe('Exact-signer note (ePrint 2026/3113)', () => {
     expect(all).toContain("Quantum computers exist today. Fault tolerance controls errors. Q-Day for signatures also requires the scale and speed to forge signatures for real keys. A sufficiently capable quantum computer running");
     const priorCopy = (text: string) => text
       .split("Quantum computers exist today. Fault tolerance controls errors. Q-Day for signatures also requires the scale and speed to forge signatures for real keys. A sufficiently capable quantum computer running").join("A sufficiently capable quantum computer running");
-    expect(sha(priorRelated(priorCopy(home)))).toBe(baseline.homeSha256);
+    expect(sha(priorLayout(priorCopy(home)))).toBe(baseline.homeSha256);
     expect(sha(step)).toBe(baseline.signingStepSha256);
-    expect(sha(priorRelated(priorCopy(all)))).toBe(baseline.textContentSha256);
+    expect(sha(priorLayout(priorCopy(all)))).toBe(baseline.textContentSha256);
   });
 
   test('(f) README carries the same citation and label', () => {

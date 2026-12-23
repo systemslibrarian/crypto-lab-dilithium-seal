@@ -118,9 +118,11 @@ and on **23 December 2026 UTC** for the research papers, against OpenAlex
 
 The original page-copy snapshot hashes remain unchanged. The snapshot test first
 asserts the complete bibliography and DOI links independently, then excludes only
-that section from the legacy snapshot; the generated Related demos list is asserted
-word for word and mapped back to the old footer line it replaced. Reading checks also
-cover all five tabs at 1280px, 380px and 320px under both OS colour preferences.
+that section from the legacy snapshot. The shared page layout changed only the
+page's frame: the numbers on the exhibit tabs are checked and removed, and the end of
+the page (the generated Related demos list and the verse) is asserted word for word
+and mapped back to the old footer it replaced. Reading checks also cover all five tabs
+at 1280px, 380px and 320px under both OS colour preferences.
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
