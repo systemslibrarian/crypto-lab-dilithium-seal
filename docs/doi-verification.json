@@ -47,6 +47,92 @@
       "crossrefPages": null,
       "officialSource": "https://csrc.nist.gov/pubs/fips/205/final",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.205"
+    },
+    {
+      "catalogId": "CL234",
+      "doi": "10.46586/tches.v2018.i1.238-268",
+      "title": "CRYSTALS-Dilithium: A Lattice-Based Digital Signature Scheme",
+      "authors": [
+        "Léo Ducas",
+        "Eike Kiltz",
+        "Tancrède Lepoint",
+        "Vadim Lyubashevsky",
+        "Peter Schwabe",
+        "Gregor Seiler",
+        "Damien Stehlé"
+      ],
+      "year": "2018",
+      "venue": "IACR Transactions on Cryptographic Hardware and Embedded Systems",
+      "publisher": "International Association for Cryptologic Research",
+      "citation": "Léo Ducas, Eike Kiltz, Tancrède Lepoint, Vadim Lyubashevsky, Peter Schwabe, Gregor Seiler and Damien Stehlé. CRYSTALS-Dilithium: A Lattice-Based Digital Signature Scheme. IACR Transactions on Cryptographic Hardware and Embedded Systems (TCHES), 2018(1), 2018.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tches.v2018.i1.238-268",
+      "checkedUtc": "2026-12-23",
+      "note": "The catalog row is the IACR ePrint 2017/633 version of this paper (year 2017, no DOI); title and authors match, and the DOI is the published TCHES 2018 version."
+    },
+    {
+      "catalogId": "CL15989",
+      "doi": "10.1007/978-3-642-10366-7_35",
+      "title": "Fiat-Shamir with Aborts: Applications to Lattice and Factoring-Based Signatures",
+      "authors": [
+        "Vadim Lyubashevsky"
+      ],
+      "year": "2009",
+      "venue": "Advances in Cryptology – ASIACRYPT 2009",
+      "publisher": "Springer Science+Business Media",
+      "citation": "Vadim Lyubashevsky. Fiat-Shamir with Aborts: Applications to Lattice and Factoring-Based Signatures. Advances in Cryptology (ASIACRYPT), 2009.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-10366-7_35",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "catalogId": "CL1451",
+      "doi": "10.46586/tches.v2026.i4.397-422",
+      "title": "Refined Approx-SVP Rank Reduction Conditions and Adaptive Lattice Reduction for MSIS Security Estimation",
+      "authors": [
+        "Xiaohan Zhang",
+        "Zijian Zhou",
+        "Longjiang Qu"
+      ],
+      "year": "2026",
+      "venue": "IACR Transactions on Cryptographic Hardware and Embedded Systems",
+      "publisher": "International Association for Cryptologic Research",
+      "citation": "Xiaohan Zhang, Zijian Zhou and Longjiang Qu. Refined Approx-SVP Rank Reduction Conditions and Adaptive Lattice Reduction for MSIS Security Estimation. IACR Transactions on Cryptographic Hardware and Embedded Systems (TCHES), 2026(4), 2026.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tches.v2026.i4.397-422",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "catalogId": "CL1465",
+      "doi": "10.46586/tches.v2025.i4.817-847",
+      "title": "Rejected Signatures’ Challenges Pose New Challenges: Key Recovery of CRYSTALS-Dilithium via Side-Channel Attacks",
+      "authors": [
+        "Yuanyuan Zhou",
+        "Weijia Wang",
+        "Yiteng Sun",
+        "Yu Yu"
+      ],
+      "year": "2025",
+      "venue": "IACR Transactions on Cryptographic Hardware and Embedded Systems",
+      "publisher": "International Association for Cryptologic Research",
+      "citation": "Yuanyuan Zhou, Weijia Wang, Yiteng Sun and Yu Yu. Rejected Signatures’ Challenges Pose New Challenges: Key Recovery of CRYSTALS-Dilithium via Side-Channel Attacks. IACR Transactions on Cryptographic Hardware and Embedded Systems (TCHES), 2025(4), 2025.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tches.v2025.i4.817-847",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "catalogId": "CL35548",
+      "doi": "10.1007/s00145-026-09584-7",
+      "title": "One (Noisy) Bit to Rule Them All: Key Recovery from Randomness Leakage in ML-DSA",
+      "authors": [
+        "Simon Damm",
+        "Nicolai Kraus",
+        "Alexander May",
+        "Julian Nowakowski",
+        "Jonas Thietke"
+      ],
+      "year": "2026",
+      "venue": "Journal of Cryptology",
+      "publisher": "Springer Science+Business Media",
+      "citation": "Simon Damm, Nicolai Kraus, Alexander May, Julian Nowakowski and Jonas Thietke. One (Noisy) Bit to Rule Them All: Key Recovery from Randomness Leakage in ML-DSA. Journal of Cryptology 39(4), 2026.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s00145-026-09584-7",
+      "checkedUtc": "2026-12-23"
     }
   ]
 }

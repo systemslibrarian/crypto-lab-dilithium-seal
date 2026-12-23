@@ -995,6 +995,14 @@ function gargBreakWords(text: string): string[] {
   return hits;
 }
 const gargNorm = (s: string) => s.replace(/\s+/g, ' ').trim();
+// Related demos is generated from src/related.json and replaced the old footer line of links. The test asserts the
+// generated list exactly, then maps it back to that line, so the legacy snapshot keeps covering every other word.
+const RELATED_NOW = 'Related demos Dilithium Reject Falcon Seal SPHINCS+ Ledger Kyber Vault Hybrid Sign';
+const RELATED_BEFORE = 'Related demos: crypto-lab-dilithium-reject · crypto-lab-falcon-seal · crypto-lab-sphincs-ledger · crypto-lab-kyber-vault · crypto-lab-hybrid-sign';
+function priorRelated(text: string): string {
+  expect(text.split(RELATED_NOW)).toHaveLength(2);
+  return text.split(RELATED_NOW).join(RELATED_BEFORE);
+}
 const GARG_REMOVE = `document.getElementById('exact-signer-note')?.remove(); document.querySelectorAll('li, tr, dd, p').forEach((n) => { if (/2026\\/3113|gargExactSigner|garg-2026/.test(n.textContent || '') && n.id !== 'step-body-2') n.remove(); });`;
 
 async function openSigningStep(page: Page) {
@@ -1056,9 +1064,9 @@ test.describe('Exact-signer note (ePrint 2026/3113)', () => {
     expect(all).toContain("Quantum computers exist today. Fault tolerance controls errors. Q-Day for signatures also requires the scale and speed to forge signatures for real keys. A sufficiently capable quantum computer running");
     const priorCopy = (text: string) => text
       .split("Quantum computers exist today. Fault tolerance controls errors. Q-Day for signatures also requires the scale and speed to forge signatures for real keys. A sufficiently capable quantum computer running").join("A sufficiently capable quantum computer running");
-    expect(sha(priorCopy(home))).toBe(baseline.homeSha256);
+    expect(sha(priorRelated(priorCopy(home)))).toBe(baseline.homeSha256);
     expect(sha(step)).toBe(baseline.signingStepSha256);
-    expect(sha(priorCopy(all))).toBe(baseline.textContentSha256);
+    expect(sha(priorRelated(priorCopy(all)))).toBe(baseline.textContentSha256);
   });
 
   test('(f) README carries the same citation and label', () => {

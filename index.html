@@ -205,21 +205,40 @@
       <main id="main-content">
         <div id="tab-content" role="tabpanel" tabindex="0"></div>
       </main>
-      <section id="further-reading" class="card" aria-labelledby="further-reading-title">
-        <h2 id="further-reading-title">Further reading</h2>
-        <p>These standards define the signature and key-establishment methods named in the tabs above.</p>
-        <div id="standards-reading-list"></div>
-      </section>
+      <!-- BEGIN GENERATED FURTHER READING -->
+
+<section id="further-reading" aria-labelledby="further-reading-title">
+    <h2 id="further-reading-title">Further reading</h2>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>Sign &amp; Verify, Compare, How It Works.</strong> National Institute of Standards and Technology (US). FIPS 204: Module-Lattice-Based Digital Signature Standard. NIST, 2024. <a href="https://doi.org/10.6028/NIST.FIPS.204" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.204</a>. The ML-DSA standard this lab runs: key generation, signing and verification, and the three parameter sets whose key and signature sizes the Sign &amp; Verify and Compare tabs print.</li>
+      <li><strong>Original CRYSTALS-Dilithium paper.</strong> Léo Ducas, Eike Kiltz, Tancrède Lepoint, Vadim Lyubashevsky, Peter Schwabe, Gregor Seiler and Damien Stehlé. CRYSTALS-Dilithium: A Lattice-Based Digital Signature Scheme. IACR Transactions on Cryptographic Hardware and Embedded Systems (TCHES), 2018(1), 2018. <a href="https://doi.org/10.46586/tches.v2018.i1.238-268" target="_blank" rel="noopener noreferrer">doi:10.46586/tches.v2018.i1.238-268</a>. Presents Dilithium, the lattice-based signature scheme submitted to NIST&#39;s post-quantum call that ML-DSA was standardized from, designed to avoid discrete Gaussian sampling; the Attribution card in How It Works and the standards-status panel on the About tab show where final ML-DSA departs from it.</li>
+      <li><strong>Original Fiat-Shamir with aborts paper.</strong> Vadim Lyubashevsky. Fiat-Shamir with Aborts: Applications to Lattice and Factoring-Based Signatures. Advances in Cryptology (ASIACRYPT), 2009. <a href="https://doi.org/10.1007/978-3-642-10366-7_35" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-10366-7_35</a>. Introduces Fiat-Shamir with aborts for lattice-based and factoring-based signatures, the abort-and-retry signing that ML-DSA&#39;s rejection loop comes from: the loop that the How It Works tab animates and times.</li>
+      <li><strong>Lattice-reduction estimates for MSIS.</strong> Xiaohan Zhang, Zijian Zhou and Longjiang Qu. Refined Approx-SVP Rank Reduction Conditions and Adaptive Lattice Reduction for MSIS Security Estimation. IACR Transactions on Cryptographic Hardware and Embedded Systems (TCHES), 2026(4), 2026. <a href="https://doi.org/10.46586/tches.v2026.i4.397-422" target="_blank" rel="noopener noreferrer">doi:10.46586/tches.v2026.i4.397-422</a>. Refines the cost model for lattice reduction against the MSIS problem and, applied to Dilithium, gives model-dependent estimates 3.65 to 6.09 bits below the conservative Core-SVP baseline: the research update in the How It Works tab, an estimate rather than a key recovery.</li>
+      <li><strong>Side-channel key recovery from rejected signatures.</strong> Yuanyuan Zhou, Weijia Wang, Yiteng Sun and Yu Yu. Rejected Signatures’ Challenges Pose New Challenges: Key Recovery of CRYSTALS-Dilithium via Side-Channel Attacks. IACR Transactions on Cryptographic Hardware and Embedded Systems (TCHES), 2025(4), 2025. <a href="https://doi.org/10.46586/tches.v2025.i4.817-847" target="_blank" rel="noopener noreferrer">doi:10.46586/tches.v2025.i4.817-847</a>. Recovers the Dilithium private key from the challenges and responses of rejected signing attempts, read from single power traces of an ARM Cortex-M4: the attempts that the How It Works loop throws away must stay secret too, and the loop&#39;s timing is not its only leak.</li>
+      <li><strong>Key recovery from randomness leakage.</strong> Simon Damm, Nicolai Kraus, Alexander May, Julian Nowakowski and Jonas Thietke. One (Noisy) Bit to Rule Them All: Key Recovery from Randomness Leakage in ML-DSA. Journal of Cryptology 39(4), 2026. <a href="https://doi.org/10.1007/s00145-026-09584-7" target="_blank" rel="noopener noreferrer">doi:10.1007/s00145-026-09584-7</a>. Recovers a 256-dimensional part of an ML-DSA-44 secret key from one leaked bit of the masking vector y per signature, even when that bit is noisy, by turning the leaks into an Integer LWE problem: the kind of leakage-assisted attack the About tab&#39;s implementation leakage card describes and this browser demo does not reproduce.</li>
+      <li><strong>PQC Trio: key establishment.</strong> National Institute of Standards and Technology (US). FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard. NIST, 2024. <a href="https://doi.org/10.6028/NIST.FIPS.203" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.203</a>. The ML-KEM standard, the lattice key-establishment method that the PQC Trio tab pairs with ML-DSA signatures.</li>
+      <li><strong>PQC Trio: hash-based signatures.</strong> National Institute of Standards and Technology (US). FIPS 205: Stateless Hash-Based Digital Signature Standard. NIST, 2024. <a href="https://doi.org/10.6028/NIST.FIPS.205" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.205</a>. The SLH-DSA standard, the hash-based signature that the Compare and PQC Trio tabs set beside ML-DSA as the backup that relies only on hash-function security.</li>
+    </ul>
+  </section>
+
+<!-- END GENERATED FURTHER READING -->
+      <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-dilithium-reject/">Dilithium Reject</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-falcon-seal/">Falcon Seal</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/">SPHINCS+ Ledger</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-kyber-vault/">Kyber Vault</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-hybrid-sign/">Hybrid Sign</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
     </div>
     <footer class="site-footer">
-      <div class="site-footer-links">
-        Related demos:
-        <a href="https://systemslibrarian.github.io/crypto-lab-dilithium-reject/" target="_blank" rel="noopener">crypto-lab-dilithium-reject</a>
-        · <a href="https://systemslibrarian.github.io/crypto-lab-falcon-seal/" target="_blank" rel="noopener">crypto-lab-falcon-seal</a>
-        · <a href="https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/" target="_blank" rel="noopener">crypto-lab-sphincs-ledger</a>
-        · <a href="https://systemslibrarian.github.io/crypto-lab-kyber-vault/" target="_blank" rel="noopener">crypto-lab-kyber-vault</a>
-        · <a href="https://systemslibrarian.github.io/crypto-lab-hybrid-sign/" target="_blank" rel="noopener">crypto-lab-hybrid-sign</a>
-      </div>
       Whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31
     </footer>
     <script type="module" src="/src/main.ts"></script>

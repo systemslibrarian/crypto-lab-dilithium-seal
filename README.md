@@ -108,25 +108,32 @@ asserted.
 
 ## Further reading
 
-The reading section is visible below every tab, outside `<main>`. Its citations and
-this list use the existing source registry. DOI metadata and catalog identities were
-checked on **21 December 2026 UTC**; the scientific standards-review date is unchanged.
-This bibliographic update does not complete the full literature/Accuracy rollout pass.
+The reading section is visible below every tab, outside `<main>`. The list lives in
+`src/reading.json` and the related labs in `src/related.json`; `npm run reading:write`
+writes both into this README and into `index.html`, and `npm run reading:check`, which
+`npm run build` runs first, fails when either copy differs from the data. DOI metadata
+and catalog identities were checked on **21 December 2026 UTC** for the three standards
+and on **23 December 2026 UTC** for the research papers, against OpenAlex
+(`docs/doi-verification.json`); the scientific standards-review date is unchanged.
 
 The original page-copy snapshot hashes remain unchanged. The snapshot test first
-asserts the complete new bibliography and DOI links independently, then excludes
-only that added section from the legacy snapshot. Reading checks also cover all
-five tabs at 1280px, 380px and 320px under both OS colour preferences. Validation:
-322 unit tests and 159 browser tests passed.
-
-The reading-sync commands enable type stripping explicitly so they also work on
-the supported Node 22.12 release, where it is not enabled by default.
+asserts the complete bibliography and DOI links independently, then excludes only
+that section from the legacy snapshot; the generated Related demos list is asserted
+word for word and mapped back to the old footer line it replaced. Reading checks also
+cover all five tabs at 1280px, 380px and 320px under both OS colour preferences.
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
-- **Sign & Verify, Compare, How It Works.** National Institute of Standards and Technology (US). *FIPS 204: Module-Lattice-Based Digital Signature Standard*. NIST, 2024. [doi:10.6028/NIST.FIPS.204](https://doi.org/10.6028/NIST.FIPS.204). Catalog CL11488; DOI checked 2026-12-21.
-- **PQC Trio: key establishment.** National Institute of Standards and Technology (US). *FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard*. NIST, 2024. [doi:10.6028/NIST.FIPS.203](https://doi.org/10.6028/NIST.FIPS.203). Catalog CL11489; DOI checked 2026-12-21.
-- **PQC Trio: hash-based signatures.** National Institute of Standards and Technology (US). *FIPS 205: Stateless Hash-Based Digital Signature Standard*. NIST, 2024. [doi:10.6028/NIST.FIPS.205](https://doi.org/10.6028/NIST.FIPS.205). Catalog CL11486; DOI checked 2026-12-21.
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Sign & Verify, Compare, How It Works.** National Institute of Standards and Technology (US). FIPS 204: Module-Lattice-Based Digital Signature Standard. NIST, 2024. [doi:10.6028/NIST.FIPS.204](https://doi.org/10.6028/NIST.FIPS.204). The ML-DSA standard this lab runs: key generation, signing and verification, and the three parameter sets whose key and signature sizes the Sign & Verify and Compare tabs print.
+- **Original CRYSTALS-Dilithium paper.** Léo Ducas, Eike Kiltz, Tancrède Lepoint, Vadim Lyubashevsky, Peter Schwabe, Gregor Seiler and Damien Stehlé. CRYSTALS-Dilithium: A Lattice-Based Digital Signature Scheme. IACR Transactions on Cryptographic Hardware and Embedded Systems (TCHES), 2018(1), 2018. [doi:10.46586/tches.v2018.i1.238-268](https://doi.org/10.46586/tches.v2018.i1.238-268). Presents Dilithium, the lattice-based signature scheme submitted to NIST's post-quantum call that ML-DSA was standardized from, designed to avoid discrete Gaussian sampling; the Attribution card in How It Works and the standards-status panel on the About tab show where final ML-DSA departs from it.
+- **Original Fiat-Shamir with aborts paper.** Vadim Lyubashevsky. Fiat-Shamir with Aborts: Applications to Lattice and Factoring-Based Signatures. Advances in Cryptology (ASIACRYPT), 2009. [doi:10.1007/978-3-642-10366-7_35](https://doi.org/10.1007/978-3-642-10366-7_35). Introduces Fiat-Shamir with aborts for lattice-based and factoring-based signatures, the abort-and-retry signing that ML-DSA's rejection loop comes from: the loop that the How It Works tab animates and times.
+- **Lattice-reduction estimates for MSIS.** Xiaohan Zhang, Zijian Zhou and Longjiang Qu. Refined Approx-SVP Rank Reduction Conditions and Adaptive Lattice Reduction for MSIS Security Estimation. IACR Transactions on Cryptographic Hardware and Embedded Systems (TCHES), 2026(4), 2026. [doi:10.46586/tches.v2026.i4.397-422](https://doi.org/10.46586/tches.v2026.i4.397-422). Refines the cost model for lattice reduction against the MSIS problem and, applied to Dilithium, gives model-dependent estimates 3.65 to 6.09 bits below the conservative Core-SVP baseline: the research update in the How It Works tab, an estimate rather than a key recovery.
+- **Side-channel key recovery from rejected signatures.** Yuanyuan Zhou, Weijia Wang, Yiteng Sun and Yu Yu. Rejected Signatures’ Challenges Pose New Challenges: Key Recovery of CRYSTALS-Dilithium via Side-Channel Attacks. IACR Transactions on Cryptographic Hardware and Embedded Systems (TCHES), 2025(4), 2025. [doi:10.46586/tches.v2025.i4.817-847](https://doi.org/10.46586/tches.v2025.i4.817-847). Recovers the Dilithium private key from the challenges and responses of rejected signing attempts, read from single power traces of an ARM Cortex-M4: the attempts that the How It Works loop throws away must stay secret too, and the loop's timing is not its only leak.
+- **Key recovery from randomness leakage.** Simon Damm, Nicolai Kraus, Alexander May, Julian Nowakowski and Jonas Thietke. One (Noisy) Bit to Rule Them All: Key Recovery from Randomness Leakage in ML-DSA. Journal of Cryptology 39(4), 2026. [doi:10.1007/s00145-026-09584-7](https://doi.org/10.1007/s00145-026-09584-7). Recovers a 256-dimensional part of an ML-DSA-44 secret key from one leaked bit of the masking vector y per signature, even when that bit is noisy, by turning the leaks into an Integer LWE problem: the kind of leakage-assisted attack the About tab's implementation leakage card describes and this browser demo does not reproduce.
+- **PQC Trio: key establishment.** National Institute of Standards and Technology (US). FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard. NIST, 2024. [doi:10.6028/NIST.FIPS.203](https://doi.org/10.6028/NIST.FIPS.203). The ML-KEM standard, the lattice key-establishment method that the PQC Trio tab pairs with ML-DSA signatures.
+- **PQC Trio: hash-based signatures.** National Institute of Standards and Technology (US). FIPS 205: Stateless Hash-Based Digital Signature Standard. NIST, 2024. [doi:10.6028/NIST.FIPS.205](https://doi.org/10.6028/NIST.FIPS.205). The SLH-DSA standard, the hash-based signature that the Compare and PQC Trio tabs set beside ML-DSA as the backup that relies only on hash-function security.
 
 <!-- END GENERATED FURTHER READING -->
 
@@ -583,11 +590,15 @@ npm run dev
 
 ## Related Demos
 
-- [crypto-lab-dilithium-reject](https://systemslibrarian.github.io/crypto-lab-dilithium-reject/) — visualizes the ML-DSA rejection-sampling loop behind this primitive.
-- [crypto-lab-falcon-seal](https://systemslibrarian.github.io/crypto-lab-falcon-seal/) — Falcon (FN-DSA), the compact lattice signature alternative.
-- [crypto-lab-sphincs-ledger](https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/) — SLH-DSA (FIPS 205), the hash-based PQC signature.
-- [crypto-lab-kyber-vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/) — ML-KEM (FIPS 203), the lattice KEM in the same NIST PQC trio.
-- [crypto-lab-hybrid-sign](https://systemslibrarian.github.io/crypto-lab-hybrid-sign/) — composite Ed25519 + ML-DSA-65 signatures for migration.
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Dilithium Reject](https://systemslibrarian.github.io/crypto-lab-dilithium-reject/)
+- [Falcon Seal](https://systemslibrarian.github.io/crypto-lab-falcon-seal/)
+- [SPHINCS+ Ledger](https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/)
+- [Kyber Vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/)
+- [Hybrid Sign](https://systemslibrarian.github.io/crypto-lab-hybrid-sign/)
+
+<!-- END GENERATED RELATED DEMOS -->
 
 ---
 

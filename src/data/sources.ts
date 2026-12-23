@@ -50,8 +50,6 @@ export type SourceKind =
  */
 export type DatePrecision = 'day' | 'month';
 
-export const FURTHER_READING_SOURCE_IDS = ['fips204', 'fips203', 'fips205'] as const;
-
 export interface Source {
   id: string;
   /** Short label rendered next to a claim, e.g. "FIPS 204 Tbl 1". */
@@ -73,14 +71,6 @@ export interface Source {
   status?: string;
   /** Anything a reader needs to identify the exact artifact. */
   identifier?: string;
-  /** Bibliographic verification is separate from the scientific review date. */
-  bibliography?: {
-    doi: string;
-    authors: readonly string[];
-    catalogId: string;
-    checkedUtc: string;
-    exhibits: readonly string[];
-  };
 }
 
 /**
@@ -162,13 +152,6 @@ export const SOURCES: Source[] = [
     kind: 'standard',
     published: '2024-08-13',
     datePrecision: 'day',
-    bibliography: {
-      doi: '10.6028/NIST.FIPS.204',
-      authors: ['National Institute of Standards and Technology (US)'],
-      catalogId: 'CL11488',
-      checkedUtc: '2026-12-21',
-      exhibits: ['Sign & Verify', 'Compare', 'How It Works'],
-    },
     identifier: 'doi:10.6028/NIST.FIPS.204',
   },
   {
@@ -192,13 +175,6 @@ export const SOURCES: Source[] = [
     kind: 'standard',
     published: '2024-08-13',
     datePrecision: 'day',
-    bibliography: {
-      doi: '10.6028/NIST.FIPS.203',
-      authors: ['National Institute of Standards and Technology (US)'],
-      catalogId: 'CL11489',
-      checkedUtc: '2026-12-21',
-      exhibits: ['PQC Trio: key establishment'],
-    },
   },
   {
     id: 'fips205',
@@ -209,13 +185,6 @@ export const SOURCES: Source[] = [
     kind: 'standard',
     published: '2024-08-13',
     datePrecision: 'day',
-    bibliography: {
-      doi: '10.6028/NIST.FIPS.205',
-      authors: ['National Institute of Standards and Technology (US)'],
-      catalogId: 'CL11486',
-      checkedUtc: '2026-12-21',
-      exhibits: ['PQC Trio: hash-based signatures'],
-    },
   },
   {
     id: 'nist-pqc-release',

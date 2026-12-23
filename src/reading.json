@@ -1,0 +1,66 @@
+[
+  {
+    "label": "Sign & Verify, Compare, How It Works",
+    "citation": "National Institute of Standards and Technology (US). FIPS 204: Module-Lattice-Based Digital Signature Standard. NIST, 2024.",
+    "doi": "10.6028/NIST.FIPS.204",
+    "catalogId": "CL11488",
+    "checkedUtc": "2026-12-21",
+    "note": "The ML-DSA standard this lab runs: key generation, signing and verification, and the three parameter sets whose key and signature sizes the Sign & Verify and Compare tabs print."
+  },
+  {
+    "label": "Original CRYSTALS-Dilithium paper",
+    "citation": "Léo Ducas, Eike Kiltz, Tancrède Lepoint, Vadim Lyubashevsky, Peter Schwabe, Gregor Seiler and Damien Stehlé. CRYSTALS-Dilithium: A Lattice-Based Digital Signature Scheme. IACR Transactions on Cryptographic Hardware and Embedded Systems (TCHES), 2018(1), 2018.",
+    "doi": "10.46586/tches.v2018.i1.238-268",
+    "catalogId": "CL234",
+    "checkedUtc": "2026-12-23",
+    "note": "Presents Dilithium, the lattice-based signature scheme submitted to NIST's post-quantum call that ML-DSA was standardized from, designed to avoid discrete Gaussian sampling; the Attribution card in How It Works and the standards-status panel on the About tab show where final ML-DSA departs from it."
+  },
+  {
+    "label": "Original Fiat-Shamir with aborts paper",
+    "citation": "Vadim Lyubashevsky. Fiat-Shamir with Aborts: Applications to Lattice and Factoring-Based Signatures. Advances in Cryptology (ASIACRYPT), 2009.",
+    "doi": "10.1007/978-3-642-10366-7_35",
+    "catalogId": "CL15989",
+    "checkedUtc": "2026-12-23",
+    "note": "Introduces Fiat-Shamir with aborts for lattice-based and factoring-based signatures, the abort-and-retry signing that ML-DSA's rejection loop comes from: the loop that the How It Works tab animates and times."
+  },
+  {
+    "label": "Lattice-reduction estimates for MSIS",
+    "citation": "Xiaohan Zhang, Zijian Zhou and Longjiang Qu. Refined Approx-SVP Rank Reduction Conditions and Adaptive Lattice Reduction for MSIS Security Estimation. IACR Transactions on Cryptographic Hardware and Embedded Systems (TCHES), 2026(4), 2026.",
+    "doi": "10.46586/tches.v2026.i4.397-422",
+    "catalogId": "CL1451",
+    "checkedUtc": "2026-12-23",
+    "note": "Refines the cost model for lattice reduction against the MSIS problem and, applied to Dilithium, gives model-dependent estimates 3.65 to 6.09 bits below the conservative Core-SVP baseline: the research update in the How It Works tab, an estimate rather than a key recovery."
+  },
+  {
+    "label": "Side-channel key recovery from rejected signatures",
+    "citation": "Yuanyuan Zhou, Weijia Wang, Yiteng Sun and Yu Yu. Rejected Signatures’ Challenges Pose New Challenges: Key Recovery of CRYSTALS-Dilithium via Side-Channel Attacks. IACR Transactions on Cryptographic Hardware and Embedded Systems (TCHES), 2025(4), 2025.",
+    "doi": "10.46586/tches.v2025.i4.817-847",
+    "catalogId": "CL1465",
+    "checkedUtc": "2026-12-23",
+    "note": "Recovers the Dilithium private key from the challenges and responses of rejected signing attempts, read from single power traces of an ARM Cortex-M4: the attempts that the How It Works loop throws away must stay secret too, and the loop's timing is not its only leak."
+  },
+  {
+    "label": "Key recovery from randomness leakage",
+    "citation": "Simon Damm, Nicolai Kraus, Alexander May, Julian Nowakowski and Jonas Thietke. One (Noisy) Bit to Rule Them All: Key Recovery from Randomness Leakage in ML-DSA. Journal of Cryptology 39(4), 2026.",
+    "doi": "10.1007/s00145-026-09584-7",
+    "catalogId": "CL35548",
+    "checkedUtc": "2026-12-23",
+    "note": "Recovers a 256-dimensional part of an ML-DSA-44 secret key from one leaked bit of the masking vector y per signature, even when that bit is noisy, by turning the leaks into an Integer LWE problem: the kind of leakage-assisted attack the About tab's implementation leakage card describes and this browser demo does not reproduce."
+  },
+  {
+    "label": "PQC Trio: key establishment",
+    "citation": "National Institute of Standards and Technology (US). FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard. NIST, 2024.",
+    "doi": "10.6028/NIST.FIPS.203",
+    "catalogId": "CL11489",
+    "checkedUtc": "2026-12-21",
+    "note": "The ML-KEM standard, the lattice key-establishment method that the PQC Trio tab pairs with ML-DSA signatures."
+  },
+  {
+    "label": "PQC Trio: hash-based signatures",
+    "citation": "National Institute of Standards and Technology (US). FIPS 205: Stateless Hash-Based Digital Signature Standard. NIST, 2024.",
+    "doi": "10.6028/NIST.FIPS.205",
+    "catalogId": "CL11486",
+    "checkedUtc": "2026-12-21",
+    "note": "The SLH-DSA standard, the hash-based signature that the Compare and PQC Trio tabs set beside ML-DSA as the backup that relies only on hash-function security."
+  }
+]
